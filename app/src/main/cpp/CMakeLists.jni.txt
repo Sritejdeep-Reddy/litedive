@@ -1,0 +1,33 @@
+cmake_minimum_required(VERSION 3.22.1)
+project(litedive_vlm_jni LANGUAGES C CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# This CMakeLists is invoked inside ghcr.io/snapdragon-toolchain/arm64-android:v0.8
+# against the already-installed llama.cpp-hex shared library prefix.
+set(LLAMA_LIB_DIR "" CACHE PATH "Path to llama.cpp-hex shared library directory")
+set(LLAMA_SRC_DIR "/llama-hex" CACHE PATH "Path to llama.cpp-hex source tree")
+
+add_library(litedive_vlm SHARED
+    litedive_vlm.cpp
+)
+
+target_include_directories(litedive_vlm PRIVATE
+    ${LLAMA_SRC_DIR}/include
+    ${LLAMA_SRC_DIR}/ggml/include
+    ${LLAMA_SRC_DIR}/tools/mtmd
+)
+
+target_link_directories(litedive_vlm PRIVATE
+    ${LLAMA_LIB_DIR}
+)
+
+target_link_libraries(litedive_vlm PRIVATE
+    mtmd
+    llama
+    ggml
+    ggml-base
+    log
+    android
+)
