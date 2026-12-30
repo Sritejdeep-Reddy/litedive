@@ -1,0 +1,28 @@
+# Gradle & Android build artifacts
+.gradle/
+build/
+app/build/
+app/.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Local environment & signing
+local.properties
+*.keystore
+*.jks
+captures/
+
+# Prebuilt native binaries (source-only repo; see README to rebuild/fetch)
+app/libs/*.aar
+app/src/main/jniLibs/
+
+# Temporary & OS files
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+*.iml

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LiteDive</string>
+    <string name="accessibility_service_label">LiteDive Local Agent</string>
+    <string name="accessibility_service_description">Reads the on-screen UI hierarchy and performs taps, scrolls, and navigation locally on your device. No data leaves your phone.</string>
+</resources>
